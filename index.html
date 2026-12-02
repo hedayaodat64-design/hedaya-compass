@@ -1203,5 +1203,18 @@ function _0x4b88(_0x11cc14,_0x218dde){_0x11cc14=_0x11cc14-0x1af;var _0x4fccf0=_0
   document.addEventListener('DOMContentLoaded',function(){ hide(); new MutationObserver(hide).observe(document.body,{childList:true,subtree:true}); });
 })();
 </script>
+
+<script id="footer-line-patch">
+/* Nov 24 fix (placed at real end of body): hide «© 2026 The Compass | البوصلة» footer line. Remove this block to revert. */
+(function(){
+  function hideFooter(){
+    document.querySelectorAll('footer p').forEach(function(p){
+      if(p.textContent.indexOf('The Compass | البوصلة')!==-1){ p.style.display='none'; }
+    });
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', hideFooter); }
+  else { hideFooter(); }
+})();
+</script>
 </body>
 </html>
